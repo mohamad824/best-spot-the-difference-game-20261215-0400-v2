@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM PAIRS — 3D Twin Diorama Hunt</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="glCanvas"></canvas>
+<canvas id="fxCanvas"></canvas>
+
+<header id="topBar">
+  <div id="logo">PRISM<span>PAIRS</span></div>
+  <div id="levelName">Level 1 · Harbor Dawn</div>
+  <div id="timerWrap">
+    <div id="timerText">1:30</div>
+    <div id="timerTrack"><div id="timerFill"></div></div>
+  </div>
+  <div id="scoreWrap"><small>SCORE</small><b id="scoreNum">0</b></div>
+</header>
+
+<aside id="rail">
+  <div id="foundBox">
+    <div id="foundNum">0</div>
+    <div id="foundOf">/ 5 FOUND</div>
+    <div id="leftNum">5 LEFT</div>
+  </div>
+  <div id="comboBadge">COMBO x2</div>
+  <button id="hintBtn" class="rail-btn accent">HINT x3</button>
+  <button id="pauseBtn" class="rail-btn">PAUSE</button>
+  <button id="restartBtn" class="rail-btn">RESTART</button>
+  <button id="mapBtn" class="rail-btn">MAP</button>
+  <div id="railTip">Click a difference<br>in either twin.<br>Wrong click: &minus;5s</div>
+</aside>
+
+<div id="panelLeft" class="panel"><div class="panel-tag">TWIN A</div><div id="markersLeft" class="markers"></div></div>
+<div id="panelRight" class="panel"><div class="panel-tag">TWIN B</div><div id="markersRight" class="markers"></div></div>
+<div id="divider"><span>&#9670;</span></div>
+<div id="banner"></div>
+
+<div id="mapOverlay" class="overlay hidden"><div id="mapBox"></div></div>
+
+<div id="tutorialOverlay" class="overlay hidden">
+  <div class="card">
+    <h1>PRISM PAIRS</h1>
+    <p class="sub">Two 3D dioramas. One is lying to you.</p>
+    <ul>
+      <li>Spot every difference between <b>TWIN A</b> and <b>TWIN B</b> &mdash; things vanish, change color, move, grow, spin, or appear from nowhere.</li>
+      <li>Click the spot in <b>either</b> twin. Rings mark both sides.</li>
+      <li>Fast finds build a <b>combo</b>. Wrong clicks cost <b>5 seconds</b>.</li>
+      <li>Stuck? A <b>hint</b> pulses the region &mdash; you get 3 per level.</li>
+      <li>12 levels, 6 worlds, 5 to 10 differences. Beat the clock, earn 3 stars.</li>
+    </ul>
+    <button id="tutorialStart" class="big-btn">START HUNTING</button>
+    <p class="keys">Keys: H hint &middot; R restart &middot; P pause &middot; M map</p>
+  </div>
+</div>
+
+<div id="pauseOverlay" class="overlay hidden">
+  <div class="card small">
+    <h1>PAUSED</h1>
+    <button id="resumeBtn" class="big-btn">RESUME</button>
+    <button id="pauseRestartBtn" class="big-btn ghost">RESTART LEVEL</button>
+    <button id="pauseMapBtn" class="big-btn ghost">CAMPAIGN MAP</button>
+  </div>
+</div>
+
+<div id="completeOverlay" class="overlay hidden">
+  <div class="card small">
+    <h1 id="completeTitle">LEVEL CLEAR!</h1>
+    <div id="starsRow">&#9733;&#9733;&#9733;</div>
+    <p id="completeStats"></p>
+    <button id="nextBtn" class="big-btn">NEXT LEVEL</button>
+    <button id="replayBtn" class="big-btn ghost">REPLAY</button>
+    <button id="completeMapBtn" class="big-btn ghost">CAMPAIGN MAP</button>
+  </div>
+</div>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
